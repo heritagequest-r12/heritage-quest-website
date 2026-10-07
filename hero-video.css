@@ -1,0 +1,114 @@
+/* ===== Heritage Quest — hero-video.css =====
+   Trailer video in the hero frame (Valorant-style buttons, gold theme).
+   Load AFTER theme.css. */
+
+.hero-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+/* Picture (shows first, and when video is switched off) */
+.hero-media .hero-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+
+/* Video sits on top, invisible until it is playing */
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+.hero-media.video-on.is-playing .hero-video { opacity: 1; }
+
+/* ---------- Buttons (gold, same as the frame border) ---------- */
+.media-controls {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.ctl-btn {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  color: #f5a30a;
+  background: rgba(28, 34, 38, .72);
+  border: 2px solid #f5a30a;
+  border-radius: 12px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: color .15s, border-color .15s, background .15s;
+}
+.ctl-btn:hover {
+  color: #ffb82e;
+  border-color: #ffb82e;
+  background: rgba(28, 34, 38, .92);
+}
+.ctl-btn svg { display: block; fill: currentColor; }
+
+/* Speaker + vertical volume slider (only while video is on) */
+.audio-group { position: relative; }
+.hero-media:not(.video-on) .audio-group { display: none; }
+
+.vol-pop {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  transform: translateX(-50%);
+  padding-bottom: 10px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .15s ease;
+}
+.vol-pop-inner {
+  position: relative;
+  width: 42px;
+  height: 124px;
+  background: rgba(28, 34, 38, .78);
+  border: 2px solid #f5a30a;
+  border-radius: 12px;
+  backdrop-filter: blur(6px);
+}
+.vol-pop input[type=range] {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 96px;
+  height: 24px;
+  margin: 0;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  accent-color: #f5a30a;
+  cursor: pointer;
+}
+.audio-group:hover .vol-pop { opacity: 1; visibility: visible; }
+.audio-group:has(:focus-visible) .vol-pop { opacity: 1; visibility: visible; }
+
+/* Phones: volume is controlled by the device buttons, so no slider */
+@media (hover: none) {
+  .vol-pop { display: none; }
+}
+
+/* If the video file cannot load, keep only the picture */
+.hero-media.no-video .hero-video,
+.hero-media.no-video .media-controls { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-video, .vol-pop, .ctl-btn { transition: none; }
+}
