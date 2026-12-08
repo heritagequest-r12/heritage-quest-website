@@ -8,14 +8,14 @@ const CONFIG = {
   SUPABASE_URL: "https://mojocqxdpdkzqkpfvetz.supabase.co",
   SUPABASE_KEY: "sb_publishable_uOnw8MPx2BV6yOcgk3qUvA_YXIQILo-", // public key only, NEVER the service_role / secret key
 
-  // GitHub Releases link (replace after you upload the ZIP)
-  DOWNLOAD_URL: "https://github.com/YOUR-USERNAME/YOUR-REPO/releases/latest",
+  // GitHub Releases direct download link
+  DOWNLOAD_URL: "https://github.com/heritagequest-r12/heritage-quest-website/releases/download/v1.0.0/HeritageQuest.exe",
 
   // Download info shown on the page
   VERSION: "v1.0",
   PLATFORM: "Windows 10 / 11 (64-bit)",
-  FORMAT: "ZIP",
-  FILE_SIZE: "about 500 MB",
+  FORMAT: "EXE (no install needed, just run)",
+  FILE_SIZE: "about 254 MB",
 
   // Anti-spam (in milliseconds)
   RATING_COOLDOWN: 24 * 60 * 60 * 1000, // 1 rating per browser per day
@@ -94,6 +94,8 @@ function setupDownload() {
   $("downloadBtn").href = CONFIG.DOWNLOAD_URL;
   if (CONFIG.DOWNLOAD_URL.includes("YOUR-USERNAME")) {
     $("dlNote").textContent = "Download link not set yet. Edit DOWNLOAD_URL in script.js.";
+  } else {
+    $("dlNote").textContent = "If Windows shows \"Windows protected your PC\", click More info > Run anyway.";
   }
 }
 
